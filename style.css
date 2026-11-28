@@ -251,29 +251,6 @@ section[id] { scroll-margin-top: var(--header-h); }
 
 .note { margin-top: 1.5rem; color: var(--muted); font-size: 0.9rem; }
 
-.intro { margin-bottom: 3rem; color: var(--muted); }
-
-.formules {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6rem;
-  margin-bottom: 3rem;
-}
-
-.formule h3 { font-size: 2.2rem; margin-bottom: 1.5rem; }
-
-.formule h4 {
-  margin: 2rem 0 0.25rem;
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  font-weight: 400;
-  color: var(--muted);
-}
-
-.formule h3 + h4 { margin-top: 0; }
-
-.formule .note { margin-top: 1rem; max-width: 42ch; }
-
 /* ---------- Galerie asymétrique ---------- */
 .gallery {
   display: grid;
@@ -300,10 +277,6 @@ section[id] { scroll-margin-top: var(--header-h); }
 .contact-info dl { display: grid; gap: 0.2rem; }
 .contact-info dt { margin-top: 1.25rem; color: var(--muted); font-size: 0.85rem; }
 .contact-info dd { font-size: 1.1rem; }
-.contact-info dd a { color: var(--ink); text-underline-offset: 3px; }
-
-.hours { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; padding: 0.35rem 0; font-size: 1rem; }
-.hours span:first-child { font-weight: 400; }
 
 .form { display: grid; gap: 1.5rem; }
 
@@ -349,7 +322,6 @@ section[id] { scroll-margin-top: var(--header-h); }
   .split { gap: 3rem; }
   .split-image { margin-right: 0; }
   .contact { gap: 3rem; }
-  .formules { gap: 3rem; }
 }
 
 /* ---------- Mobile et menu replié ---------- */
@@ -401,7 +373,6 @@ section[id] { scroll-margin-top: var(--header-h); }
   .gallery-side { margin-top: 0; width: 70%; justify-self: end; }
 
   .contact { grid-template-columns: 1fr; }
-  .formules { grid-template-columns: 1fr; gap: 3.5rem; }
 
   .prices li { font-size: 1rem; }
 }

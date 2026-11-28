@@ -1,51 +1,57 @@
-// Animation au scroll pour les sections (fade + translateY)
-document.addEventListener("DOMContentLoaded", () => {
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: "0px 0px -50px 0px"
-  };
+// ---------- Menu mobile ----------
+const toggle = document.querySelector('.menu-toggle');
+const navbar = document.querySelector('.navbar');
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = "1";
-        entry.target.style.transform = "translateY(0)";
-      }
-    });
-  }, observerOptions);
+function setMenu(open) {
+  navbar.classList.toggle('open', open);
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.textContent = open ? 'Fermer' : 'Menu';
+}
 
-  const sections = document.querySelectorAll(".section");
+toggle.addEventListener('click', () => {
+  setMenu(!navbar.classList.contains('open'));
+});
 
-  sections.forEach(section => {
-    section.style.opacity = "0";
-    section.style.transform = "translateY(12px)";
-    section.style.transition = "opacity 0.8s ease-out, transform 0.8s ease-out";
-    observer.observe(section);
+navbar.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => setMenu(false));
+});
+
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 860) setMenu(false);
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') setMenu(false);
+});
+
+// ---------- Formulaire de réservation ----------
+const form = document.getElementById('reservation-form');
+const message = document.getElementById('form-message');
+const dateInput = document.getElementById('date');
+
+// Empêche de choisir une date passée
+dateInput.min = new Date().toISOString().split('T')[0];
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault(); // évite le rechargement de la page
+
+  let valid = true;
+  form.querySelectorAll('input[required]').forEach((input) => {
+    const ok = input.value.trim() !== '' && input.checkValidity();
+    input.setAttribute('aria-invalid', String(!ok));
+    if (!ok) valid = false;
   });
 
-  // Navigation fluide pour les ancres
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener("click", function(e) {
-      e.preventDefault();
-      const target = document.querySelector(this.getAttribute("href"));
-      if (target) {
-        window.scrollTo({
-          top: target.offsetTop - 80,
-          behavior: "smooth"
-        });
-      }
-    });
-  });
+  message.classList.toggle('error', !valid);
 
-  // Gestion du header transparent/fixe au scroll
-  const header = document.querySelector('.header');
-  
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 100) {
-      header.classList.add('scrolled');
-    } else {
-      header.classList.remove('scrolled');
-    }
-  });
+  if (!valid) {
+    message.textContent = 'Merci de renseigner tous les champs avec des valeurs valides.';
+    return;
+  }
 
+  // À REMPLACER : ici, la demande n'est envoyée nulle part.
+  // Branche un service (Formspree, Netlify Forms...) ou un back-end pour recevoir les demandes.
+  message.textContent = 'Merci, votre demande est bien enregistrée.';
+  form.reset();
+  document.getElementById('personnes').value = 2;
 });
